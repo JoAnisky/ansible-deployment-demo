@@ -1,0 +1,49 @@
+<?php
+$host     = "localhost";
+// Variables injectées dynamiquement par group_vars/all/main.yml, vault.yml
+$db       = "{{ db_name }}";
+$user     = "{{ db_user }}";
+$password = "{{ db_password }}";
+
+$conn = new mysqli($host, $user, $password, $db);
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>LAMP Stack — Démo IaC</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 60px auto; }
+    .ok  { color: green; font-weight: bold; }
+    .err { color: red;   font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    td, th { border: 1px solid #ddd; padding: 8px; }
+    th { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <h1>LAMP Stack — Démo IaC</h1>
+  <p>Provisionnée automatiquement avec <strong>Vagrant + Ansible</strong>.</p>
+
+  <table>
+    <tr><th>Composant</th><th>Statut</th><th>Version</th></tr>
+    <tr>
+      <td>PHP</td>
+      <td class="ok">✅ OK</td>
+      <td><?= phpversion() ?></td>
+    </tr>
+    <tr>
+      <td>Apache</td>
+      <td class="ok">✅ OK</td>
+      <td><?= $_SERVER['SERVER_SOFTWARE'] ?></td>
+    </tr>
+    <tr>
+      <td>MariaDB (<code>"{{ db_name }}"</code>)</td>
+      <td class="<?= $conn->connect_error ? 'err' : 'ok' ?>">
+        <?= $conn->connect_error ? '❌ ' . $conn->connect_error : '✅ OK' ?>
+      </td>
+      <td><?= $conn->connect_error ? '-' : $conn->server_info ?></td>
+    </tr>
+  </table>
+</body>
+</html>

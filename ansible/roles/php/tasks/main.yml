@@ -1,0 +1,13 @@
+- name: Installer PHP et modules courants
+  apt:
+    name:
+      - php
+      - php-cli
+      - php8.1-cli
+      - php-mysql
+      - php-curl
+      - php-mbstring
+      - libapache2-mod-php
+    state: present
+    update_cache: yes
+  notify: Redémarrer Apache

@@ -1,0 +1,27 @@
+- name: Installer MariaDB
+  apt:
+    name:
+      - mariadb-server
+      - python3-pymysql
+    state: present
+    update_cache: yes
+
+- name: Démarrer et activer MariaDB
+  service:
+    name: mariadb
+    state: started
+    enabled: yes
+
+- name: Créer la base de données
+  mysql_db:
+    name: lamp_db
+    state: present
+    login_unix_socket: /var/run/mysqld/mysqld.sock
+
+- name: Créer l'utilisateur MariaDB
+  mysql_user:
+    name: lamp_user
+    password: "{{ db_password }}"
+    priv: "lamp_db.*:ALL"
+    state: present
+    login_unix_socket: /var/run/mysqld/mysqld.sock

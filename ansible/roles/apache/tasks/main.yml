@@ -1,0 +1,25 @@
+- name: Installer Apache
+  apt:
+    name: apache2
+    state: present
+    update_cache: yes
+
+- name: Démarrer et activer Apache
+  service:
+    name: apache2
+    state: started
+    enabled: yes
+
+- name: Supprimer la page par défaut Apache
+  file:
+    path: /var/www/html/index.html
+    state: absent
+
+- name: Déployer la page PHP de test
+  template:
+    src: index.php.j2
+    dest: /var/www/html/index.php
+    owner: www-data
+    group: www-data
+    mode: "0644"
+  notify: Redémarrer Apache

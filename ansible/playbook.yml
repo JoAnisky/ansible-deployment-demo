@@ -1,0 +1,9 @@
+- hosts: all
+  become: true
+  vars_files:
+    - group_vars/all/main.yml
+    - group_vars/all/vault.yml
+  roles:
+    - apache
+    - php
+    - mariadb
